@@ -59,6 +59,7 @@ with sync_playwright() as pw:
         page.route(
             "https://raw.githubusercontent.com/**", lambda route: route.fulfill(json=[])
         )
+        page.route("https://static.cloudflareinsights.com/**", lambda r:r.fulfill(body="",content_type="text/javascript"))
         page.goto(url)
         assert page.locator("[data-guide]").count() == 4
         expect(page.locator(".empty-state h3")).to_have_text("אין כרגע דילים פעילים")
@@ -151,6 +152,7 @@ with sync_playwright() as pw:
             return route.abort()
         return route.fulfill(json=scenario)
 
+    page.route("https://static.cloudflareinsights.com/**",lambda r:r.fulfill(body="",content_type="text/javascript"))
     page.route(live, feed)
     for scenario in (
         "failure",

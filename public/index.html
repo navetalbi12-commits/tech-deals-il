@@ -16,8 +16,8 @@
   <link rel="icon" href="/assets/td.svg">
   <link rel="preload" href="/assets/heebo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/cover.webp" as="image">
-  <link rel="stylesheet" href="/styles.css?v=2">
-  <script defer src="/app.js?v=2"></script>
+  <link rel="stylesheet" href="/styles.css?v=3">
+  <script defer src="/app.js?v=3"></script>
 </head>
 <body id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -71,6 +71,7 @@
       <button id="loadMore" aria-controls="productsGrid" hidden>לדילים נוספים</button>
       <noscript>הפעילו JavaScript כדי לחפש דילים. <a href="https://t.me/techdealsil2026" target="_blank" rel="noopener">לערוץ הטלגרם</a></noscript>
     </section>
+    <aside class="daily" aria-label="טיפ יומי"><div class="kicker">טיפ קנייה יומי</div><p id="tip">בדקו את מחיר המוצר כולל המשלוח לפני שמשווים הצעות.</p></aside>
     <section id="guides" aria-labelledby="guidesTitle">
       <div class="heading">
         <h2 id="guidesTitle">עוד מדריכי קנייה</h2>
@@ -102,7 +103,8 @@
       <p>אנחנו ב־Tech Deals IL מרכזים דילים על גאדג׳טים מאליאקספרס וכותבים מדריכים קצרים בעברית. את הדילים אפשר לקבל גם ישירות בטלגרם.</p>
       <a class="channel" href="https://t.me/techdealsil2026" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#plane"/></svg>הצטרפות לערוץ</a>
     </div>
-    <p class="disclosure">חלק מהקישורים באתר הם קישורי שותפים. רכישה דרכם עשויה לזכות אותנו בעמלה ללא תוספת תשלום מצדכם. המחיר, המשלוח והמלאי נקבעים באתר המוכר.</p>
+    <p class="disclosure">אנחנו משתמשים ב־Cloudflare Web Analytics למדידת תנועה וביצועים. חלק מהקישורים באתר הם קישורי שותפים. רכישה דרכם עשויה לזכות אותנו בעמלה ללא תוספת תשלום מצדכם. המחיר, המשלוח והמלאי נקבעים באתר המוכר.</p>
+    <div class="reading"><a href="/guides/headphones/">אוזניות קשת</a><a href="/guides/running-watch/">שעוני ריצה</a><a href="/guides/controller/">בקרי משחק</a><a href="/guides/portable-speaker/">רמקולים ניידים</a></div>
     <div class="fine">
       <button id="audio" aria-pressed="false" aria-label="צלילי לחיצה"><svg class="icon" aria-hidden="true"><use href="#muted"/></svg><svg class="icon" aria-hidden="true"><use href="#sound"/></svg><span>צלילי לחיצה כבויים</span></button>
       <span dir="ltr">© <span id="year"></span> Tech Deals IL</span>
@@ -116,5 +118,6 @@
   </div>
   <div id="panelBody"></div>
 </dialog>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ce54d946963947d8a55630bf2b1d2089"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
