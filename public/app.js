@@ -94,7 +94,7 @@ function message(title, subtitle, telegram = false) {
   const panel = element("div", "empty-state");
   panel.append(element("h3", "", title), element("p", "", subtitle));
   if (telegram) {
-    const link = element("a", "", "לקבלת עדכונים בטלגרם ←");
+    const link = element("a", "", "לקבלת עדכונים בטלגרם");
     link.href = "https://t.me/techdealsil2026";
     link.target = "_blank";
     link.rel = "noopener";
@@ -123,6 +123,7 @@ function card(p) {
     image.src = imageUrl;
     image.alt = String(p.title || "מוצר");
     image.loading = "lazy";
+    image.decoding = "async";
     image.addEventListener("error", placeholder, {once:true});
     photo.append(image);
   } else placeholder();
@@ -130,13 +131,14 @@ function card(p) {
   const info = element("div", "product-info");
   info.append(element("span", "product-category", p.category || "טכנולוגיה"),
               element("h3", "", p.title || "מוצר"));
+  info.querySelector("h3").dir = "auto";
   if (p.price !== undefined && p.price !== null && String(p.price).trim()) {
     info.append(element("div", "product-price", [p.price,p.currency].filter(v => v != null).join(" ")));
   }
   if (p.description) info.append(element("p", "product-description", p.description));
   const url = safeUrl(p.affiliate_url) || safeUrl(p.product_url);
   if (url) {
-    const link = element("a", "product-link", "לצפייה במוצר ←");
+    const link = element("a", "product-link", "לצפייה במוצר");
     link.href = url;
     link.target = "_blank";
     link.rel = "noopener sponsored";
@@ -149,7 +151,7 @@ function card(p) {
 function render() {
   if (loadState === "loading") return message("טוענים את הדילים", "רק רגע...");
   if (loadState === "error") return message("לא הצלחנו לטעון את המוצרים", "נסו לרענן את העמוד.", true);
-  if (!products.length) return message("הדילים הראשונים בדרך", "כרגע אין דילים בקטלוג. אפשר לקבל עדכונים ישירות בטלגרם.", true);
+  if (!products.length) return message("אין כרגע דילים פעילים", "כשהדיל הבא יעלה, תוכלו למצוא אותו כאן או לקבל עדכון בטלגרם.", true);
   const query = searchInput.value.trim().toLocaleLowerCase("he");
   const shown = products.filter(p => {
     const categoryMatches = activeCategory === "all" || p.category === activeCategory;
@@ -196,50 +198,109 @@ fetch("/products.json", {cache:"no-store"})
   .catch(() => {loadState = "error"; render();})
   .finally(() => {
     document.querySelector(".content").classList.toggle("no-catalog",!products.length);
-    if (!products.length) {
-      const cta = document.querySelector(".actions .primary");
-      cta.href = "#about";
-      cta.firstChild.textContent = "לקבלת דילים ";
-    }
+
     syncCount();
     if (panel.open && title.textContent === "דילים שמורים") renderSaved();
   });
 
-const guides = [
-  [
-    ["איפה תשתמשו בהן?", "לנסיעות, חפשו מבחן של סינון רעשים באוטובוס או ברכבת. לשיחות, חפשו הקלטת מיקרופון ברחוב. אלה שני מבחנים שונים."],
-    ["חיבור לשני מכשירים", "עוברים בין מחשב לטלפון? חפשו תמיכה ב־Multipoint בדגם המדויק. שמירה של כמה מכשירים בזיכרון לא מבטיחה חיבור בו־זמני."],
-    ["נוחות ותחזוקה", "בדקו את משקל האוזניות ואת המידות הפנימיות של הכריות. אם אתם מרכיבים משקפיים, חפשו ביקורת שמתייחסת ללחץ על המסגרת ולזמינות כריות חלופיות."]
-  ],
-  [
-    ["התאמה לטלפון", "בדקו איזו אפליקציה נדרשת, האם היא זמינה לטלפון שלכם ואילו אפשרויות יש לה בעברית. חפשו צילום של הודעה בעברית על השעון."],
-    ["יוצאים לריצה בלי הטלפון?", "חפשו GPS מובנה במפרט הדגם. הכיתוב Connected GPS מציין שימוש במיקום של הטלפון, שצריך להיות איתכם במסלול."],
-    ["סוללה בתנאים שלכם", "השוו את משך הפעולה במצב אימון עם GPS ובמצב מסך דולק תמיד. נתון של ימי המתנה לא מספר כמה זמן אפשר לרוץ עם השעון."]
-  ],
-  [
-    ["האם הבקר מתאים למכשיר?", "בדקו שמופיעים הדגם המדויק של הקונסולה או מערכת ההפעלה שלכם. חיבור Bluetooth לבדו לא מבטיח שהמשחק יזהה את הבקר."],
-    ["מה כלול במחיר?", "עברו בין הגרסאות בעמוד המוצר ובדקו אם המקלט האלחוטי, הכבל או עמדת הטעינה מופיעים בתכולת הערכה שבחרתם."],
-    ["איך הוא מרגיש במשחק?", "למשחקי מרוצים, בדקו שיש הדקים אנלוגיים לשליטה בעוצמת ההאצה. למשחקי פלטפורמה, חפשו בדיקה של דיוק כפתורי הכיוון בלחיצות מהירות."]
-  ]
+
+const stories = [
+  {
+    name:"איך בוחרים אוזניות קשת?",
+    photo:"cover",
+    lead:"אם אתם נוסעים ברכבת וממשיכים לשיחת וידאו מהמחשב, כדאי לבדוק שלושה דברים שלא תמיד מופיעים בכותרת של המוצר.",
+    sections:[
+      ["מי צריך לשמוע פחות רעש?","ביטול רעשים אקטיבי (ANC) נועד להחליש את מה שאתם שומעים מבחוץ, למשל את הרעש הקבוע של הרכבת. סינון רעשים במיקרופון נועד לעזור לאדם בצד השני לשמוע אתכם. כדי להעריך את איכות השיחה, חפשו ביקורת עם הקלטה מהמיקרופון ברחוב או מול מאוורר."],
+      ["איך עוברים בין הטלפון למחשב?","אם אתם מקשיבים למוזיקה במחשב ורוצים לענות לשיחה בטלפון, חפשו במפרט של הדגם חיבור לשני מכשירים במקביל (Multipoint). אוזניות שזוכרות כמה מכשירים עדיין עשויות לדרוש ניתוק ידני בכל מעבר."],
+      ["המידה שחסרה ברוב התמונות","מדדו את הגובה והרוחב הפנימיים של כריות באוזניות שנוחות לכם והשוו למידות של הדגם החדש. אם אתם מרכיבים משקפיים, חפשו בביקורות התייחסות ללחץ על המסגרת אחרי שימוש ממושך. בדקו גם אם אפשר לקנות כריות חלופיות."]
+    ]
+  },
+  {
+    name:"איזה שעון מתאים לריצה בלי הטלפון?",
+    photo:"watch",
+    lead:"מסלול, מוזיקה ושיחות הן שלוש סיבות שונות לקחת טלפון לריצה. כדאי לבדוק בנפרד מה השעון יכול לעשות לבד.",
+    sections:[
+      ["מסלול וקצב","חפשו GPS או GNSS מובנה במפרט הדגם. הכיתוב Connected GPS מציין שימוש במיקום של הטלפון. אם זה המצב היחיד שהשעון תומך בו, תצטרכו את הטלפון כדי להקליט את המסלול."],
+      ["מוזיקה ושיחות","שליטה בשיר שמתנגן בטלפון שונה מהשמעה ישירות מהשעון. חפשו אחסון מקומי או תמיכה בהורדות באפליקציה שלכם וחיבור לאוזניות. לשיחות בלי טלפון בקרבת מקום בדקו התאמה של הדגם הסלולרי לחברת התקשורת ולחבילה שלכם."],
+      ["סוללה בזמן אימון","לריצה ארוכה חשוב כמה שעות השעון מחזיק עם GPS פעיל. חפשו גם נתון עם מוזיקה אם אתם שומעים בדרך. מספר ימי הסוללה בשימוש רגיל פחות יעזור כאן."]
+    ]
+  },
+  {
+    name:"איך בודקים אם הבקר יעבוד עם הקונסולה שלכם?",
+    photo:"pad",
+    lead:"לפני שמשווים מחירים, פתחו את רשימת המכשירים הנתמכים של היצרן ואת תכולת הערכה שבחרתם.",
+    sections:[
+      ["הדגם והדור המדויקים","שם משפחת הקונסולות לא תמיד מספיק. בדקו שהדור שלכם מופיע במפורש ושיש תמיכה במשחקים שאתם מתכננים לשחק. גם חיבור Bluetooth לא מבטיח שהקונסולה תזהה את הבקר."],
+      ["איך הוא מתחבר?","בחלק מהבקרים נדרש מקלט USB נפרד כדי לעבוד עם מכשיר מסוים. בדקו אם המקלט כלול בגרסה שמסומנת בעמוד המוצר. השוו את המחיר הכולל שלו ושל הבקר למחיר של ערכה מלאה."],
+      ["כפתורים לפי סוג המשחק","במשחקי מרוצים חשובים הדקים אנלוגיים שמאפשרים לתת חצי גז. אם אתם משחקים בעיקר במשחקי פלטפורמה, חפשו הדגמה של כפתורי הכיוון בלחיצות מהירות ולצדדים."]
+    ]
+  },
+  {
+    name:"רמקול לסלון או לטיול?",
+    photo:"speaker",
+    lead:"בבית הרמקול נשאר בדרך כלל באותו מקום. בטיול הוא צריך קודם כול להיכנס לתיק ולהחזיק מעמד עד שחוזרים.",
+    sections:[
+      ["בסלון","בדקו את עומק המדף ואת מיקום שקע הטעינה. חיבור אחורי דורש מקום גם לכבל. אם כמה אנשים משמיעים מוזיקה, חפשו אפשרות למעבר פשוט בין שני טלפונים."],
+      ["בתיק","בדקו משקל ומידות בסנטימטרים. להשוואה מהירה, בחרו בקבוק בגודל דומה ונסו להכניס אותו לכיס הצדדי. אם צפוי גשם, קראו במפרט מה בדיוק מכסה דירוג העמידות למים."],
+      ["בעוצמה שבה תשתמשו","זמן הסוללה המוצהר נמדד בתנאים מסוימים. בדקו באיזו עוצמה נמדד הנתון וחפשו ביקורת בעוצמה שדומה לשימוש שלכם. בחוץ, בלי קירות שמחזירים את הצליל, ייתכן שתרצו להגביר יותר."]
+    ]
+  }
 ];
+
 document.querySelectorAll("[data-guide]").forEach(button => {
   button.onclick = () => {
-    const index = Number(button.dataset.guide);
-    openPanel(button.querySelector("strong").textContent);
-    const list = element("ol","tips");
-    for (const [heading,tip] of guides[index]) {
-      const item = element("li");
-      item.append(element("h3","",heading),element("p","",tip));
-      list.append(item);
+    const story = stories[Number(button.dataset.guide)];
+    openPanel(story.name);
+    const image = element("img", "story-photo");
+    image.src = "/assets/" + story.photo + ".webp";
+    image.alt = "";
+    const text = element("article","story-text");
+    text.append(element("p","lead",story.lead));
+    for (const [heading,paragraph] of story.sections) {
+      text.append(element("h3","",heading),element("p","",paragraph));
     }
-    const show = element("button","btn secondary","להצגת הדגם להמחשה");
-    show.onclick = () => {
-      panel.close();
-      document.dispatchEvent(new CustomEvent("displayModel",{detail:index}));
-      document.querySelector(".showcase").scrollIntoView({block:"center"});
-      document.getElementById("nextModel").focus({preventScroll:true});
-    };
-    body.append(list,show);
+    const more = element("a","text-link","למדריכים נוספים");
+    more.href="#guides";
+    more.onclick=()=>panel.close();
+    text.append(more);
+    body.append(image,text);
   };
 });
+
+const byId = id => document.getElementById(id);
+// Short filtered noise bursts only after the visitor explicitly enables sound.
+const audio=byId("audio");
+let ctx,noise,sounds=false;
+function effect(long=false){
+  if(!sounds||!ctx||!noise)return;
+  const now=ctx.currentTime,len=long ? .23 : .075;
+  const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+  source.buffer=noise;filter.type="bandpass";filter.Q.value=1.25;
+  filter.frequency.setValueAtTime(long?520:2000,now);
+  filter.frequency.exponentialRampToValueAtTime(long?2700:660,now+len);
+  gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(.08,now+len*.2);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+len);
+  source.connect(filter).connect(gain).connect(ctx.destination);
+  source.start(now);source.stop(now+len);
+}
+audio.onclick=()=>{
+  try{
+    if(!ctx){
+      ctx=new (window.AudioContext||window.webkitAudioContext)();
+      noise=ctx.createBuffer(1,Math.ceil(.28*ctx.sampleRate),ctx.sampleRate);
+      const data=noise.getChannelData(0);
+      for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+    }
+    sounds=!sounds;
+    audio.setAttribute("aria-pressed",String(sounds));
+    audio.querySelector("span").textContent=sounds?"צלילי לחיצה פעילים":"צלילי לחיצה כבויים";
+    if(sounds){ctx.resume();effect(true)}
+    else ctx.suspend();
+  }catch{audio.hidden=true}
+};
+document.addEventListener("click",event=>{
+  const control=event.target.closest("button,a");
+  if(control&&control!==audio)effect(control.hasAttribute("data-guide"));
+});
+
 
