@@ -3,81 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Tech Deals IL – דילים ומבצעים נבחרים על גאדג'טים ומוצרי טכנולוגיה.">
   <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Tech Deals IL – דילים ומבצעים נבחרים על גאדג'טים ומוצרי טכנולוגיה.">
   <title>Tech Deals IL | דילים טכנולוגיים</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap');
-:root{--bg:#080d18;--panel:#101a2b;--panel2:#0d1625;--text:#f4f7ff;--muted:#9ba9bd;--blue:#4b9cff;--cyan:#61e4e9;--line:rgba(153,183,222,.15)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:'Heebo',Arial,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}.ambient{position:absolute;width:440px;height:440px;border-radius:50%;filter:blur(120px);opacity:.12;pointer-events:none}.ambient-one{background:#087bff;top:100px;right:-180px}.ambient-two{background:#00d6d0;top:480px;left:-260px}.topbar{height:82px;max-width:1180px;margin:auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;font-size:15px;font-weight:900;letter-spacing:1.3px}.brand b{color:var(--cyan)}.brand-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#4b9cff,#50e1dc);color:#07111d;display:grid;place-items:center;font-size:13px;letter-spacing:-1px}.desktop-nav{display:flex;gap:34px;color:#b6c2d4;font-size:14px}.desktop-nav a:hover{color:white}.telegram-button,.primary-button,.secondary-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:10px;font-weight:700;font-size:14px}.telegram-button{padding:11px 17px;background:rgba(54,151,255,.12);border:1px solid rgba(75,156,255,.35);color:#b9dcff}.telegram-icon{font-size:13px}.hero{max-width:1180px;min-height:510px;margin:auto;padding:76px 28px 65px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;position:relative}.hero-copy{position:relative;z-index:1}.eyebrow,.section-kicker{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--cyan);text-transform:uppercase}.eyebrow{display:flex;align-items:center;gap:10px}.pulse,.live-indicator span{width:7px;height:7px;background:#51e0b7;border-radius:50%;box-shadow:0 0 13px #51e0b7}.hero h1{font-size:clamp(45px,6vw,72px);line-height:1.08;letter-spacing:-2px;margin:22px 0 18px;font-weight:900}.hero h1 span,.section-heading h2 span{background:linear-gradient(90deg,#5aa4ff,#6be3df);background-clip:text;-webkit-background-clip:text;color:transparent}.hero-copy>p{font-size:17px;line-height:1.8;color:var(--muted);max-width:470px;margin:0}.hero-actions{display:flex;gap:12px;margin-top:29px}.primary-button{background:linear-gradient(105deg,#4b9cff,#45c9d4);color:#07111d;padding:14px 21px;box-shadow:0 8px 30px rgba(53,145,255,.18)}.primary-button:hover{filter:brightness(1.1);transform:translateY(-1px)}.secondary-button{border:1px solid var(--line);padding:13px 20px;color:#d4deeb}.trust-line{font-size:12px;color:#8393aa;margin-top:27px}.trust-line span{color:var(--cyan);margin-left:5px}.hero-art{height:340px;position:relative;display:grid;place-items:center}.orbit{position:absolute;border:1px solid rgba(91,174,255,.2);border-radius:50%;transform:rotate(-22deg)}.orbit-a{width:390px;height:230px}.orbit-b{width:300px;height:330px;transform:rotate(54deg);border-color:rgba(89,224,218,.17)}.device-card{width:225px;height:245px;border:1px solid rgba(133,196,255,.42);border-radius:28px;background:linear-gradient(145deg,#1b2e49,#0c1728 70%);box-shadow:0 30px 90px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.12);transform:rotate(-9deg);padding:17px;position:relative;z-index:1}.device-glow{position:absolute;width:180px;height:180px;top:15px;left:20px;background:#1489ff;filter:blur(75px);opacity:.28}.device-screen{position:relative;height:100%;border-radius:17px;background:linear-gradient(155deg,#142d4a,#07101d);border:1px solid rgba(132,194,255,.2);padding:23px 17px;overflow:hidden}.screen-dot{display:block;width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 16px var(--cyan);margin-bottom:23px}.screen-line{display:block;width:82%;height:9px;border-radius:8px;background:#b8d7f8;opacity:.8;margin-bottom:10px}.screen-line.short{width:53%;opacity:.35}.screen-wave{position:absolute;width:180px;height:110px;bottom:-36px;right:-12px;border:2px solid #42c9e2;border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 30px rgba(65,201,226,.35)}.device-base{position:absolute;width:250px;height:10px;background:linear-gradient(90deg,transparent,#5b9fcb,transparent);bottom:-13px;left:-13px;border-radius:50%;filter:blur(2px)}.hero-chip,.floating-tag{position:absolute;z-index:2;border:1px solid rgba(113,188,255,.28);background:rgba(13,27,45,.88);backdrop-filter:blur(12px);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.2);font-size:10px;letter-spacing:1.3px;color:#9db7d4}.hero-chip{top:27px;right:45px;padding:10px 14px}.hero-chip b{color:var(--cyan);margin-right:8px}.floating-tag{padding:12px 16px;line-height:1.6}.floating-tag b{color:#eaf6ff}.tag-left{left:5px;top:135px;transform:rotate(-8deg)}.tag-right{right:0;bottom:42px;transform:rotate(7deg)}.ticker{height:58px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:38px;color:#64768e;font-size:11px;font-weight:800;letter-spacing:2px;white-space:nowrap;overflow:hidden}.ticker i{font-style:normal;color:#4c9cce}.deals-section{max-width:1180px;margin:auto;padding:85px 28px 90px}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:20px}.section-heading h2{font-size:38px;margin:8px 0 7px;letter-spacing:-1px}.section-heading p{margin:0;color:var(--muted);font-size:14px}.live-indicator{display:flex;align-items:center;gap:9px;color:#91a4ba;font-size:12px;padding-bottom:7px}.toolbar{margin-top:32px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.search-box{height:43px;width:245px;display:flex;align-items:center;gap:10px;padding:0 13px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:#8195ad}.search-box span{font-size:22px}.search-box input{width:100%;border:0;outline:0;background:transparent;color:white;font:inherit;font-size:13px}.search-box input::placeholder{color:#72849c}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:transparent;color:#a9b8ca;padding:8px 14px;border-radius:8px;font:600 12px 'Heebo',sans-serif;cursor:pointer}.filter:hover,.filter.active{background:rgba(65,151,255,.15);border-color:rgba(75,156,255,.45);color:#c6e2ff}.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}.empty-state{grid-column:1/-1;min-height:260px;border:1px dashed rgba(113,166,218,.25);border-radius:17px;background:linear-gradient(140deg,rgba(19,36,58,.75),rgba(12,22,37,.7));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:35px 20px}.empty-icon{width:48px;height:48px;border-radius:15px;background:rgba(73,164,255,.12);color:var(--cyan);display:grid;place-items:center;font-size:22px}.empty-state h3{font-size:21px;margin:15px 0 4px}.empty-state p{color:var(--muted);font-size:13px;margin:0 0 15px}.empty-state a{color:#78c6ff;font-size:13px;font-weight:700}.product-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#111f33,#0c1523);transition:.2s}.product-card:hover{transform:translateY(-4px);border-color:rgba(83,170,255,.4)}.product-image{height:190px;background:#142238;display:grid;place-items:center;overflow:hidden}.product-image img{width:100%;height:100%;object-fit:contain}.product-image .no-image{color:#6d819b;font-size:12px}.product-info{padding:17px}.product-category{font-size:10px;color:var(--cyan);font-weight:700}.product-info h3{font-size:16px;line-height:1.5;margin:7px 0 14px}.product-price{font-size:21px;font-weight:900}.product-description{color:var(--muted);font-size:12px;line-height:1.6;margin:8px 0 15px}.product-link{display:block;text-align:center;padding:10px;border-radius:8px;background:rgba(68,157,255,.14);color:#a9d7ff;font-size:13px;font-weight:800}.results-note{color:#8294aa;font-size:12px}.telegram-banner{max-width:1124px;margin:0 auto 80px;padding:32px 38px;border:1px solid rgba(73,157,255,.25);border-radius:17px;background:radial-gradient(circle at 10% 50%,rgba(35,139,255,.16),transparent 35%),linear-gradient(110deg,#102039,#0d192b);display:flex;align-items:center;gap:22px}.telegram-symbol{width:54px;height:54px;flex:none;border-radius:16px;background:linear-gradient(135deg,#4a9fff,#4dd4d7);color:#07111d;display:grid;place-items:center;font-size:25px}.telegram-banner>div:nth-child(2){flex:1}.telegram-banner h2{font-size:23px;margin:4px 0}.telegram-banner p{margin:0;color:var(--muted);font-size:13px}.telegram-banner .primary-button{white-space:nowrap}footer{border-top:1px solid var(--line);max-width:1180px;margin:auto;padding:26px 28px 35px;display:flex;align-items:center;gap:25px;flex-wrap:wrap}footer p{font-size:11px;color:#71839a;margin:0}.footer-brand{font-size:12px}.footer-brand .brand-mark{width:30px;height:30px}.disclosure{margin-right:auto;max-width:440px;line-height:1.6}
-@media(max-width:760px){.topbar{height:70px;padding:0 18px}.desktop-nav{display:none}.brand{font-size:12px}.brand-mark{width:32px;height:32px}.telegram-button{font-size:12px;padding:9px 11px}.hero{grid-template-columns:1fr;padding:58px 22px 35px;gap:10px}.hero h1{font-size:51px}.hero-copy>p{font-size:15px}.hero-art{height:280px;transform:scale(.88);margin-top:-5px}.ticker{justify-content:flex-start;padding:0 20px;gap:25px}.deals-section{padding:60px 20px}.section-heading{align-items:flex-start;flex-direction:column}.section-heading h2{font-size:32px}.live-indicator{padding:0}.toolbar{align-items:stretch}.search-box{width:100%}.filters{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}.filter{white-space:nowrap}.products-grid{grid-template-columns:1fr}.telegram-banner{margin:0 20px 55px;padding:25px;flex-wrap:wrap}.telegram-banner>div:nth-child(2){min-width:calc(100% - 80px)}.telegram-banner .primary-button{width:100%}footer{padding:25px 20px;gap:14px}.disclosure{margin-right:0;max-width:none;flex-basis:100%}}
-
-  </style>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
+  <div class="ambient one"></div><div class="ambient two"></div>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="Tech Deals IL - עמוד הבית">
-      <span class="brand-mark">TD</span>
-      <span>TECH DEALS <b>IL</b></span>
-    </a>
-    <nav class="desktop-nav">
-      <a href="#deals">כל הדילים</a>
-      <a href="#about">על הערוץ</a>
-    </nav>
-    <a class="telegram-button" href="https://t.me/techdealsil2026" target="_blank" rel="noopener">
-      <span class="telegram-icon">➤</span> הצטרפות לטלגרם
-    </a>
+    <a class="brand" href="/"><span class="mark">TD</span><span>TECH DEALS <b>IL</b></span></a>
+    <nav><a href="#deals">כל הדילים</a><a href="#about">על הערוץ</a></nav>
+    <a class="telegram" href="https://t.me/techdealsil2026" target="_blank" rel="noopener">➤ הצטרפות לטלגרם</a>
   </header>
-
   <main>
     <section class="hero">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> הבית של הדילים הטכנולוגיים</div>
+      <div>
+        <div class="eyebrow">● הבית של הדילים הטכנולוגיים</div>
         <h1>טכנולוגיה טובה.<br><span>מחירים חכמים.</span></h1>
         <p>גאדג'טים, אביזרים ומוצרים ששווה להכיר — במקום אחד, בלי לחפש שעות.</p>
-        <div class="hero-actions">
-          <a class="primary-button" href="#deals">לצפייה בדילים <span>←</span></a>
-          <a class="secondary-button" href="https://t.me/techdealsil2026" target="_blank" rel="noopener">עקבו בטלגרם</a>
-        </div>
-        <div class="trust-line"><span>✦</span> דילים נבחרים ועדכונים במקום אחד</div>
+        <div class="actions"><a class="primary" href="#deals">לצפייה בדילים ←</a><a class="secondary" href="https://t.me/techdealsil2026" target="_blank" rel="noopener">עקבו בטלגרם</a></div>
+        <small>✦ דילים נבחרים ועדכונים במקום אחד</small>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-        <div class="hero-chip chip-top">TECH <b>✦</b></div>
-        <div class="device-card">
-          <div class="device-glow"></div>
-          <div class="device-screen"><span class="screen-dot"></span><span class="screen-line"></span><span class="screen-line short"></span><div class="screen-wave"></div></div>
-          <div class="device-base"></div>
-        </div>
-        <div class="floating-tag tag-left">SMART<br><b>FINDS</b></div>
-        <div class="floating-tag tag-right">DEALS<br><b>DAILY</b></div>
-      </div>
+      <div class="art" aria-hidden="true"><div class="orbit"></div><div class="device"><div class="screen"><i></i><b></b><b></b><span></span></div></div><label>SMART<br><strong>FINDS</strong></label></div>
     </section>
-
-    <section class="ticker" aria-label="קטגוריות">
-      <span>GADGETS</span><i>✦</i><span>SMART HOME</span><i>✦</i><span>ACCESSORIES</span><i>✦</i><span>TECH FINDS</span><i>✦</i><span>GADGETS</span>
-    </section>
-
-    <section class="deals-section" id="deals">
-      <div class="section-heading">
-        <div>
-          <div class="section-kicker">הבחירות שלנו</div>
-          <h2>הדילים <span>האחרונים</span></h2>
-          <p>מוצרים מעניינים במקום אחד. דילים חדשים יופיעו כאן כשהמערכת תחובר.</p>
-        </div>
-        <div class="live-indicator"><span></span> מתעדכן אוטומטית בהמשך</div>
-      </div>
-
+    <div class="ticker">GADGETS　✦　SMART HOME　✦　ACCESSORIES　✦　TECH FINDS</div>
+    <section class="deals" id="deals">
+      <div class="heading"><div><small>הבחירות שלנו</small><h2>הדילים <span>האחרונים</span></h2><p>מוצרים חדשים יופיעו כאן אוטומטית.</p></div><div class="live">● מתעדכן אוטומטית</div></div>
       <div class="toolbar">
-        <label class="search-box">
-          <span>⌕</span>
-          <input id="searchInput" type="search" placeholder="חיפוש מוצר..." autocomplete="off">
-        </label>
+        <label class="search">⌕ <input id="searchInput" type="search" placeholder="חיפוש מוצר..." autocomplete="off"></label>
         <div class="filters" id="filters">
           <button class="filter active" data-category="all">הכול</button>
           <button class="filter" data-category="גאדג'טים">גאדג'טים</button>
@@ -86,80 +43,11 @@
           <button class="filter" data-category="לבית">לבית</button>
         </div>
       </div>
-
-      <div id="productsGrid" class="products-grid" aria-live="polite">
-        <div class="empty-state">
-          <div class="empty-icon">✦</div>
-          <h3>הדילים הראשונים בדרך</h3>
-          <p>אנחנו מכינים את המערכת. בקרוב יופיעו כאן מוצרים, תמונות וקישורים.</p>
-          <a href="https://t.me/techdealsil2026" target="_blank" rel="noopener">בינתיים, הצטרפו לערוץ הטלגרם ←</a>
-        </div>
-      </div>
-      <p class="results-note" id="resultsNote"></p>
+      <div id="productsGrid" class="grid" aria-live="polite"><div class="empty">טוען דילים...</div></div>
+      <p class="results" id="resultsNote"></p>
     </section>
-
-    <section class="telegram-banner" id="about">
-      <div class="telegram-symbol">➤</div>
-      <div><div class="section-kicker">לא מפספסים דיל</div><h2>הדילים מגיעים גם אליכם.</h2><p>הצטרפו לערוץ Telegram לקבלת עדכונים כשעולים מוצרים חדשים.</p></div>
-      <a class="primary-button" href="https://t.me/techdealsil2026" target="_blank" rel="noopener">הצטרפות לערוץ <span>←</span></a>
-    </section>
+    <section class="banner" id="about"><div class="telegram-symbol">➤</div><div><small>לא מפספסים דיל</small><h2>הדילים מגיעים גם אליכם.</h2><p>הצטרפו לערוץ Telegram לקבלת עדכונים כשעולים מוצרים חדשים.</p></div><a class="primary" href="https://t.me/techdealsil2026" target="_blank" rel="noopener">הצטרפות לערוץ ←</a></section>
   </main>
-
-  <footer>
-    <a class="brand footer-brand" href="#"><span class="brand-mark">TD</span><span>TECH DEALS <b>IL</b></span></a>
-    <p>© <span id="year"></span> Tech Deals IL. כל הזכויות שמורות.</p>
-    <p class="disclosure">ייתכן שחלק מהקישורים באתר יהיו קישורי שותפים. רכישה דרכם עשויה לזכות את הערוץ בעמלה, ללא תוספת מחיר מצדכם.</p>
-  </footer>
-  <script>
-const grid = document.getElementById("productsGrid");
-const searchInput = document.getElementById("searchInput");
-const filters = document.getElementById("filters");
-const resultsNote = document.getElementById("resultsNote");
-document.getElementById("year").textContent = new Date().getFullYear();
-
-let products = [];
-let activeCategory = "all";
-
-function safeText(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function render() {
-  const q = searchInput.value.trim().toLocaleLowerCase("he");
-  const shown = products.filter(p => {
-    const categoryMatch = activeCategory === "all" || p.category === activeCategory;
-    const text = `${p.title || ""} ${p.description || ""} ${p.category || ""}`.toLocaleLowerCase("he");
-    return categoryMatch && text.includes(q);
-  });
-  if (!products.length) {
-    grid.innerHTML = `<div class="empty-state"><div class="empty-icon">✦</div><h3>הדילים הראשונים בדרך</h3><p>ברגע שנחבר את מקור המוצרים, הדילים יופיעו כאן אוטומטית.</p><a href="https://t.me/techdealsil2026" target="_blank" rel="noopener">בינתיים, הצטרפו לערוץ הטלגרם ←</a></div>`;
-    resultsNote.textContent = "";
-    return;
-  }
-  if (!shown.length) {
-    grid.innerHTML = `<div class="empty-state"><div class="empty-icon">⌕</div><h3>לא מצאנו תוצאות</h3><p>נסו מילת חיפוש או קטגוריה אחרת.</p></div>`;
-    resultsNote.textContent = "";
-    return;
-  }
-  grid.innerHTML = shown.map(p => {
-    const image = p.image_url ? `<img src="${safeText(p.image_url)}" alt="${safeText(p.title)}" loading="lazy" onerror="this.parentElement.innerHTML='<span class=&quot;no-image&quot;>תמונה לא זמינה</span>'">` : `<span class="no-image">תמונה לא זמינה</span>`;
-    const price = p.price ? `<div class="product-price">${safeText(p.price)} ${safeText(p.currency || "₪")}</div>` : "";
-    const link = p.affiliate_url || p.product_url || "#";
-    return `<article class="product-card"><div class="product-image">${image}</div><div class="product-info"><span class="product-category">${safeText(p.category || "טכנולוגיה")}</span><h3>${safeText(p.title)}</h3>${price}<p class="product-description">${safeText(p.description || "")}</p><a class="product-link" href="${safeText(link)}" target="_blank" rel="noopener sponsored">לצפייה במוצר ←</a></div></article>`;
-  }).join("");
-  resultsNote.textContent = `${shown.length} מוצרים`;
-}
-
-searchInput.addEventListener("input", render);
-filters.addEventListener("click", e => {
-  const button = e.target.closest("button[data-category]");
-  if (!button) return;
-  activeCategory = button.dataset.category;
-  filters.querySelectorAll(".filter").forEach(b => b.classList.toggle("active", b === button));
-  render();
-});
-
-render();
-
-  </script>
+  <footer><span class="brand"><span class="mark">TD</span> TECH DEALS <b>IL</b></span><p>© <span id="year"></span> Tech Deals IL</p><p class="disclosure">ייתכן שחלק מהקישורים יהיו קישורי שותפים. רכישה דרכם עשויה לזכות את הערוץ בעמלה, ללא תוספת מחיר מצדכם.</p></footer>
 </body>
 </html>

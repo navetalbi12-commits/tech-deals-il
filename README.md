@@ -1,43 +1,23 @@
-# Tech Deals IL – אתר בסיסי
+# Tech Deals IL – חבילת חיבור
 
-אתר סטטי בעברית, מותאם לנייד, עם חיפוש, סינון קטגוריות וקישור לערוץ Telegram.
+## מה יש בחבילה
+- `public/` – האתר והקטלוג שהאתר קורא ממנו.
+- `wrangler.jsonc` – הגדרת Cloudflare Worker בשם `tech-deals`.
+- `github_catalog.py` – מודול ששומר מוצר חדש ב-GitHub.
+- `BOT_INTEGRATION_HE.md` – הוראות חיבור לבוט הקיים.
 
-## הפעלה מקומית
-פתחו את התיקייה באמצעות שרת מקומי (לא לפתוח את `index.html` ישירות, כי `fetch` של `products.json` עלול להיחסם):
-```bash
-python -m http.server 8000
-```
-ואז פתחו `http://localhost:8000`.
+## העלאה ל-GitHub
+העלה את `public/` ואת `wrangler.jsonc` לשורש המאגר הקיים:
+`navetalbi12-commits/tech-deals-il`
 
-## הוספת מוצרים
-ערכו את `products.json`. דוגמה למבנה:
-```json
-[
-  {
-    "title": "שם המוצר",
-    "category": "גאדג'טים",
-    "price": "99.90",
-    "currency": "₪",
-    "image_url": "https://example.com/image.jpg",
-    "product_url": "https://www.aliexpress.com/item/...",
-    "affiliate_url": "",
-    "description": "תיאור קצר"
-  }
-]
-```
-יש להכניס רק מחירים וקישורים שנבדקו. `affiliate_url` נשאר ריק עד שיש קישור שותפים תקין; בינתיים האתר משתמש ב-`product_url`. אין להציג קישור רגיל כאילו הוא קישור שותפים.
+אל תמחק את הקבצים הישנים לפני שבדקת שהגרסה החדשה עולה.
 
-## פרסום חינמי ב-Cloudflare Pages
-1. צרו repository ב-GitHub והעלו אליו את תוכן התיקייה.
-2. ב-Cloudflare Pages בחרו Create a project → Connect to Git.
-3. בחרו את ה-repository.
-4. מאחר שזה אתר סטטי פשוט, השאירו Build command ריק ואת Build output directory בתור `/` או `.` לפי ממשק Cloudflare.
-5. לאחר הפריסה תקבלו כתובת זמנית של `pages.dev`.
+## חשוב לגבי Cloudflare
+כדי שכל commit של GitHub יפרסם מחדש את האתר, צריך לחבר את ה-Worker הקיים ל-GitHub:
+Cloudflare Dashboard → Workers & Pages → `tech-deals` → Settings → Builds → Connect.
+בחר את המאגר `tech-deals-il` ואת branch `main`.
+השתמש ב-Wrangler config שבחבילה. ודא ששם ה-Worker נשאר `tech-deals`.
 
-## מה עדיין לא מחובר
-- API / מקור מאושר לאיתור מוצרים של AliExpress.
-- יצירת קישורי Affiliate אוטומטית.
-- מסד נתונים משותף בין האתר לבוט.
-- ממשק ניהול והעלאת מוצרים.
-
-**אבטחה:** לעולם אל תכניסו Bot Token, App Secret או מפתחות API לקבצי האתר הציבוריים.
+## קישורי שותפים
+המודול משאיר `affiliate_url` ריק בכוונה. `product_url` הוא קישור מוצר רגיל ואינו מבטיח עמלה.
+הזן קישור שותף רק אחרי שקיבלת אותו בפועל דרך תוכנית השותפים המורשית.
