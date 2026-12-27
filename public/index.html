@@ -1,1 +1,109 @@
-Tech Deals IL
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tech Deals IL – דילים ומבצעים נבחרים על גאדג'טים ומוצרי טכנולוגיה.">
+  <meta name="theme-color" content="#080d18">
+  <title>Tech Deals IL | דילים טכנולוגיים</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Tech Deals IL - עמוד הבית">
+      <span class="brand-mark">TD</span>
+      <span>TECH DEALS <b>IL</b></span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="#deals">כל הדילים</a>
+      <a href="#about">על הערוץ</a>
+    </nav>
+    <a class="telegram-button" href="https://t.me/techdealsil2026" target="_blank" rel="noopener">
+      <span class="telegram-icon">➤</span> הצטרפות לטלגרם
+    </a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> הבית של הדילים הטכנולוגיים</div>
+        <h1>טכנולוגיה טובה.<br><span>מחירים חכמים.</span></h1>
+        <p>גאדג'טים, אביזרים ומוצרים ששווה להכיר — במקום אחד, בלי לחפש שעות.</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#deals">לצפייה בדילים <span>←</span></a>
+          <a class="secondary-button" href="https://t.me/techdealsil2026" target="_blank" rel="noopener">עקבו בטלגרם</a>
+        </div>
+        <div class="trust-line"><span>✦</span> דילים נבחרים ועדכונים במקום אחד</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="hero-chip chip-top">TECH <b>✦</b></div>
+        <div class="device-card">
+          <div class="device-glow"></div>
+          <div class="device-screen"><span class="screen-dot"></span><span class="screen-line"></span><span class="screen-line short"></span><div class="screen-wave"></div></div>
+          <div class="device-base"></div>
+        </div>
+        <div class="floating-tag tag-left">SMART<br><b>FINDS</b></div>
+        <div class="floating-tag tag-right">DEALS<br><b>DAILY</b></div>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="קטגוריות">
+      <span>GADGETS</span><i>✦</i><span>SMART HOME</span><i>✦</i><span>ACCESSORIES</span><i>✦</i><span>TECH FINDS</span><i>✦</i><span>GADGETS</span>
+    </section>
+
+    <section class="deals-section" id="deals">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">הבחירות שלנו</div>
+          <h2>הדילים <span>האחרונים</span></h2>
+          <p>מוצרים מעניינים במקום אחד. דילים חדשים יופיעו כאן כשהמערכת תחובר.</p>
+        </div>
+        <div class="live-indicator"><span></span> מתעדכן אוטומטית בהמשך</div>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="חיפוש מוצר..." autocomplete="off">
+        </label>
+        <div class="filters" id="filters">
+          <button class="filter active" data-category="all">הכול</button>
+          <button class="filter" data-category="גאדג'טים">גאדג'טים</button>
+          <button class="filter" data-category="סלולר">סלולר</button>
+          <button class="filter" data-category="מחשבים">מחשבים</button>
+          <button class="filter" data-category="לבית">לבית</button>
+        </div>
+      </div>
+
+      <div id="productsGrid" class="products-grid" aria-live="polite">
+        <div class="empty-state">
+          <div class="empty-icon">✦</div>
+          <h3>הדילים הראשונים בדרך</h3>
+          <p>אנחנו מכינים את המערכת. בקרוב יופיעו כאן מוצרים, תמונות וקישורים.</p>
+          <a href="https://t.me/techdealsil2026" target="_blank" rel="noopener">בינתיים, הצטרפו לערוץ הטלגרם ←</a>
+        </div>
+      </div>
+      <p class="results-note" id="resultsNote"></p>
+    </section>
+
+    <section class="telegram-banner" id="about">
+      <div class="telegram-symbol">➤</div>
+      <div><div class="section-kicker">לא מפספסים דיל</div><h2>הדילים מגיעים גם אליכם.</h2><p>הצטרפו לערוץ Telegram לקבלת עדכונים כשעולים מוצרים חדשים.</p></div>
+      <a class="primary-button" href="https://t.me/techdealsil2026" target="_blank" rel="noopener">הצטרפות לערוץ <span>←</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#"><span class="brand-mark">TD</span><span>TECH DEALS <b>IL</b></span></a>
+    <p>© <span id="year"></span> Tech Deals IL. כל הזכויות שמורות.</p>
+    <p class="disclosure">ייתכן שחלק מהקישורים באתר יהיו קישורי שותפים. רכישה דרכם עשויה לזכות את הערוץ בעמלה, ללא תוספת מחיר מצדכם.</p>
+  </footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>

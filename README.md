@@ -1,23 +1,20 @@
-# Tech Deals IL – חבילת חיבור
+# Tech Deals IL
 
-## מה יש בחבילה
-- `public/` – האתר והקטלוג שהאתר קורא ממנו.
-- `wrangler.jsonc` – הגדרת Cloudflare Worker בשם `tech-deals`.
-- `github_catalog.py` – מודול ששומר מוצר חדש ב-GitHub.
-- `BOT_INTEGRATION_HE.md` – הוראות חיבור לבוט הקיים.
+אתר סטטי בעברית המציג את קטלוג הדילים של Tech Deals IL.
 
-## העלאה ל-GitHub
-העלה את `public/` ואת `wrangler.jsonc` לשורש המאגר הקיים:
-`navetalbi12-commits/tech-deals-il`
+- `public/index.html` — העיצוב ומבנה האתר.
+- `public/styles.css` — עיצוב רספונסיבי.
+- `public/app.js` — טעינת הקטלוג, חיפוש וסינון.
+- `public/products.json` — קטלוג חי, מתעדכן מהבוט.
+- `wrangler.jsonc` — Cloudflare Worker בשם tech-deals.
 
-אל תמחק את הקבצים הישנים לפני שבדקת שהגרסה החדשה עולה.
+## פריסה
 
-## חשוב לגבי Cloudflare
-כדי שכל commit של GitHub יפרסם מחדש את האתר, צריך לחבר את ה-Worker הקיים ל-GitHub:
-Cloudflare Dashboard → Workers & Pages → `tech-deals` → Settings → Builds → Connect.
-בחר את המאגר `tech-deals-il` ואת branch `main`.
-השתמש ב-Wrangler config שבחבילה. ודא ששם ה-Worker נשאר `tech-deals`.
+Cloudflare Workers Builds: מאגר זה, ענף main, תיקיית שורש /, פקודת פריסה `npx wrangler deploy`.
+כל שינוי בקטלוג יכול להפעיל פריסה אוטומטית כאשר החיבור ב-Cloudflare פעיל.
 
-## קישורי שותפים
-המודול משאיר `affiliate_url` ריק בכוונה. `product_url` הוא קישור מוצר רגיל ואינו מבטיח עמלה.
-הזן קישור שותף רק אחרי שקיבלת אותו בפועל דרך תוכנית השותפים המורשית.
+כתובת האתר: https://tech-deals.navetalbi12.workers.dev/
+
+קוד הבוט נמצא במאגר הפרטי [techdeals-bot](https://github.com/navetalbi12-commits/techdeals-bot). אין לשמור כאן מפתחות API או טוקנים.
+
+קישורי שותפים הם רק קישורים שסופקו בפועל. מחיר, זמינות ומשלוח עשויים להשתנות.
