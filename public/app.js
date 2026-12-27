@@ -7,6 +7,13 @@ document.getElementById("year").textContent = new Date().getFullYear();
 let products = [];
 let activeCategory = "all";
 let loadState = "loading";
+const batchSize = 24;
+let visibleLimit = batchSize;
+const loadMore = document.getElementById("loadMore");
+const catalogNotice = document.getElementById("catalogNotice");
+const liveCatalog = "https://raw.githubusercontent.com/navetalbi12-commits/tech-deals-il/main/public/products.json";
+const normalized = text => String(text).normalize("NFKC").toLocaleLowerCase("he")
+  .replace(/[׳’']/g, "").replace(/\s+/g," ").trim();
 const panel = document.getElementById("panel");
 const body = document.getElementById("panelBody");
 const title = document.getElementById("panelTitle");
@@ -100,7 +107,12 @@ function message(title, subtitle, telegram = false) {
     link.rel = "noopener";
     panel.append(link);
   }
-  if (products.length) {
+  if (loadState === "error") {
+    const retry = element("button", "retry", "ניסיון נוסף");
+    retry.onclick = loadCatalog;
+    panel.append(retry);
+  }
+  if (loadState === "ready" && products.length) {
     const reset = element("button","reset","ניקוי החיפוש והסינון");
     reset.onclick = () => {
       searchInput.value = "";
@@ -123,6 +135,7 @@ function card(p) {
     image.src = imageUrl;
     image.alt = String(p.title || "מוצר");
     image.loading = "lazy";
+    image.referrerPolicy = "no-referrer";
     image.decoding = "async";
     image.addEventListener("error", placeholder, {once:true});
     photo.append(image);
@@ -142,6 +155,7 @@ function card(p) {
     link.href = url;
     link.target = "_blank";
     link.rel = "noopener sponsored";
+    link.setAttribute("aria-label", "לצפייה במוצר " + p.title);
     info.append(link);
   }
   article.append(photo, info, bookmark(p));
@@ -149,24 +163,35 @@ function card(p) {
 }
 
 function render() {
+  loadMore.hidden = true;
+  loadMore.onclick = null;
   if (loadState === "loading") return message("טוענים את הדילים", "רק רגע...");
-  if (loadState === "error") return message("לא הצלחנו לטעון את המוצרים", "נסו לרענן את העמוד.", true);
+  if (loadState === "error") return message("לא הצלחנו לטעון את המוצרים", "בדקו את החיבור לאינטרנט ונסו שוב. מדריכי הקנייה עדיין זמינים.", true);
   if (!products.length) return message("אין כרגע דילים פעילים", "כשהדיל הבא יעלה, תוכלו למצוא אותו כאן או לקבל עדכון בטלגרם.", true);
-  const query = searchInput.value.trim().toLocaleLowerCase("he");
+  const words = normalized(searchInput.value).split(" ");
   const shown = products.filter(p => {
     const categoryMatches = activeCategory === "all" || p.category === activeCategory;
-    const text = [p.title,p.description,p.category].filter(Boolean).join(" ").toLocaleLowerCase("he");
-    return categoryMatches && text.includes(query);
+    return categoryMatches && words.every(word => p.searchText.includes(word));
   });
   if (!shown.length) return message("לא מצאנו תוצאות", "נסו מילת חיפוש או קטגוריה אחרת.");
-  grid.replaceChildren(...shown.map(card));
+  grid.replaceChildren(...shown.slice(0, visibleLimit).map(card));
+  loadMore.hidden = shown.length <= visibleLimit;
+  loadMore.onclick = () => {
+    const start = visibleLimit;
+    visibleLimit += batchSize;
+    const next = shown.slice(start, visibleLimit).map(card);
+    grid.append(...next);
+    next[0]?.querySelector("a, button")?.focus();
+    loadMore.hidden = shown.length <= visibleLimit;
+  };
   resultsNote.textContent = shown.length === 1 ? "מוצר אחד" : shown.length + " מוצרים";
 }
 
-searchInput.addEventListener("input", render);
+searchInput.addEventListener("input", () => { visibleLimit = batchSize; render(); });
 filters.addEventListener("click", event => {
   const button = event.target.closest("button[data-category]");
   if (!button) return;
+  visibleLimit = batchSize;
   activeCategory = button.dataset.category;
   filters.querySelectorAll(".filter").forEach(b => {
     b.classList.toggle("active", b === button);
@@ -174,35 +199,85 @@ filters.addEventListener("click", event => {
   });
   render();
 });
-render();
-fetch("/products.json", {cache:"no-store"})
-  .then(response => {
-    if (!response.ok) throw new Error("catalog unavailable");
-    return response.json();
-  })
-  .then(data => {
-    if (!Array.isArray(data)) throw new Error("invalid catalog");
-    products = data.filter(p => p && typeof p === "object" && typeof p.title === "string" && p.title.trim());
-    const categories = new Set(products.map(p => p.category).filter(c => typeof c === "string" && c && c !== "all"));
-    for (const category of ["all",...categories]) {
-      const button = element("button","filter",category === "all" ? "הכול" : category);
-      button.dataset.category = category;
-      button.classList.toggle("active",category === "all");
-      button.setAttribute("aria-pressed",String(category === "all"));
-      filters.append(button);
+function readProducts(data) {
+  if (!Array.isArray(data)) throw new Error("Invalid catalog");
+  const seen = new Set();
+  const rows = [];
+  for (const item of data) {
+    if (!item || typeof item.title !== "string" || !item.title.trim()) continue;
+    const product_url = safeUrl(item.product_url);
+    const affiliate_url = safeUrl(item.affiliate_url);
+    if (!product_url && !affiliate_url) continue;
+    const product = {product_url, affiliate_url, title:item.title.trim(), image_url:safeUrl(item.image_url)};
+    for (const field of ["id","product_id","price","currency","description","category"]) {
+      const value = item[field];
+      if (typeof value === "string" || typeof value === "number") product[field] = String(value).trim();
     }
-    document.querySelector(".toolbar").hidden = !products.length;
+    if (!product.category || product.category === "all") product.category = "טכנולוגיה";
+    const id = idOf(product);
+    if (seen.has(id)) continue;
+    seen.add(id);
+    product.searchText = normalized([product.title, product.description, product.category].join(" "));
+    rows.push(product);
+  }
+  if (data.length && !rows.length) throw new Error("No usable catalog entries");
+  return rows;
+}
+
+async function requestCatalog(url, timeout) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeout);
+  try {
+    const response = await fetch(url, {
+      signal: controller.signal, credentials:"omit", referrerPolicy:"no-referrer", cache:"no-cache"
+    });
+    if (!response.ok) throw new Error("Catalog unavailable");
+    return readProducts(await response.json());
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function loadCatalog() {
+  const restoreFocus = document.activeElement?.classList.contains("retry");
+  loadState = "loading";
+  catalogNotice.hidden = true;
+  grid.setAttribute("aria-busy","true");
+  render();
+  try {
+    products = await requestCatalog(liveCatalog, 5000);
     loadState = "ready";
-    render();
-  })
-  .catch(() => {loadState = "error"; render();})
-  .finally(() => {
-    document.querySelector(".content").classList.toggle("no-catalog",!products.length);
-
-    syncCount();
-    if (panel.open && title.textContent === "דילים שמורים") renderSaved();
-  });
-
+  } catch {
+    // A bundled empty list cannot tell us whether the live feed has deals.
+    try {
+      products = await requestCatalog("/products.json", 3000);
+    } catch {
+      products = [];
+    }
+    loadState = products.length ? "ready" : "error";
+    catalogNotice.hidden = !products.length;
+  }
+  const categories = new Set(products.map(p => p.category));
+  if (!categories.has(activeCategory)) activeCategory = "all";
+  filters.replaceChildren();
+  for (const category of ["all", ...categories]) {
+    const button = element("button","filter",category === "all" ? "הכול" : category);
+    button.dataset.category = category;
+    button.classList.toggle("active",category === activeCategory);
+    button.setAttribute("aria-pressed",String(category === activeCategory));
+    filters.append(button);
+  }
+  document.querySelector(".toolbar").hidden = !products.length;
+  document.querySelector(".content").classList.toggle("no-catalog",!products.length);
+  visibleLimit = batchSize;
+  render();
+  grid.setAttribute("aria-busy","false");
+  syncCount();
+  if (panel.open && title.textContent === "דילים שמורים") renderSaved();
+  if (restoreFocus && !panel.open) document.getElementById("dealsTitle").focus({preventScroll:true});
+}
+catalogNotice.querySelector("button").onclick = loadCatalog;
+loadCatalog();
 
 const stories = [
   {
