@@ -3,117 +3,128 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Tech Deals IL – דילים ומבצעים נבחרים על גאדג'טים ומוצרי טכנולוגיה.">
-  <meta name="theme-color" content="#080d18">
-  <title>Tech Deals IL | דילים טכנולוגיים</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#07070f">
+  <meta name="description" content="Tech Deals IL מרכז דילים מאליאקספרס ומדריכי קנייה בעברית לאוזניות, שעונים חכמים ובקרי משחק.">
+  <title>Tech Deals IL | דילים ומדריכי קנייה לטכנולוגיה</title>
+  <link rel="icon" href="/assets/bolt.svg">
+  <link rel="preload" href="/assets/heebo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/aurora.webp" as="image">
   <link rel="stylesheet" href="/styles.css">
-<style>
-:root{--bg:#060810;--cyan:#73faff;--muted:#b3bdd0}
-.ambient{display:none}
-.hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:0;isolation:isolate;position:relative;overflow:hidden;border:1px solid #303451;border-radius:32px;background:radial-gradient(ellipse at 19% 75%,#362581,transparent 35%),radial-gradient(circle at 25% 24%,#145670,transparent 32%),#0c1020;padding:2% 4%;min-height:0;margin:18px auto 0}
-.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(90deg,black,transparent 70%);z-index:-1}
-.hero h1{font-size:clamp(32px,4.9vw,72px);line-height:1.09;letter-spacing:-.045em;margin:20px 0}
-.hero h1 span,.section-heading h2 span{background:linear-gradient(110deg,#ae9aff,#69faff);background-clip:text;color:transparent}
-.visual{filter:drop-shadow(0 18px 16px #02041299)}
-.primary-button,.filter.active,.product-link{background:#75f5fa;color:#051224;box-shadow:none}
-.telegram-button,.brand-mark{background:#8367ff;color:white}
-.deals-section{padding-top:44px;margin-top:0}
-.product-card,.empty-state,.telegram-banner{background:linear-gradient(125deg,#11182b,#101020);border:1px solid #303451}
-@media(max-width:900px){.hero{grid-template-columns:1fr;text-align:center;padding:24px 12px}.visual{width:min(72%,310px);margin:auto;grid-row:1}.hero-copy{margin:auto}.hero-actions{justify-content:center;flex-wrap:wrap}.hero h1{font-size:clamp(30px,9vw,52px)}.hero-copy>p{margin:12px auto}.hero-actions a{padding:12px}}
-</style></head>
-<body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="Tech Deals IL - עמוד הבית">
-      <span class="brand-mark">TD</span>
-      <span>TECH DEALS <b>IL</b></span>
-    </a>
-    <nav class="desktop-nav">
-      <a href="#deals">כל הדילים</a>
-      <a href="#about">על הערוץ</a>
+  <script defer src="/app.js"></script>
+  <script type="module" src="/stage.js"></script>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="plane" viewBox="0 0 24 24"><path d="M21.9 3.6 18.5 20c-.25 1.2-.94 1.42-1.9.74l-5.2-3.88-2.56 2.44c-.3.29-.54.53-1.07.53l.37-5.34 9.75-8.8c.41-.38-.1-.57-.64-.23L5.2 13.04.98 11.7c-1.16-.36-1.17-1.16.25-1.72L20.21 2.6c1.02-.38 1.94.23 1.69 1Z" stroke="none" fill="currentColor"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M5 21V5q0-2 2-2h10q2 0 2 2v16l-7-4.8Z"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-7v4"/></symbol>
+  <symbol id="muted" viewBox="0 0 24 24"><path d="M3 10h4l5-5v14l-5-5H3Zm14-1 5 6m0-6-5 6"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="spin" viewBox="0 0 24 24"><path d="m12 2 7 4v8l-7 4-7-4V6l7 4 7-4m-7 4v8M3 14c-6 6 9 10 17 5l-4-1m4 1-1 3"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14m8-14v14"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8Z" fill="currentColor"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 0Q13 11 24 12 13 13 12 24 11 13 0 12 11 11 12 0" fill="currentColor" stroke="none"/></symbol>
+</svg>
+<a class="skip" href="#deals">דלגו לדילים</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" dir="ltr" aria-label="Tech Deals IL לדף הבית"><img alt="" src="/assets/bolt.svg" width="34" height="38">Tech<span>Deals</span><b>IL</b></a>
+    <nav aria-label="ניווט ראשי">
+      <a href="#deals">דילים</a><a href="#guides">מדריכי קנייה</a><a href="#about">עלינו</a>
     </nav>
-    <a class="telegram-button" href="https://t.me/techdealsil2026" target="_blank" rel="noopener">
-      <span class="telegram-icon">➤</span> הצטרפות לטלגרם
-    </a>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> הבית של הדילים הטכנולוגיים</div>
-        <h1>גאדג׳טים שווים.<br><span>פחות חיפושים.</span></h1>
-        <p>דילים על אודיו, סלולר ואביזרים לבית החכם מאליאקספרס, עם עדכונים ישירות לטלגרם.</p>
-        <div class="hero-actions">
-          <a class="primary-button" href="#deals">לצפייה בדילים <span>←</span></a>
-          <a class="secondary-button" href="https://t.me/techdealsil2026" target="_blank" rel="noopener">עקבו בטלגרם</a>
-        </div>
-        
-      </div>
-      <div class="visual" aria-hidden="true">
-<svg viewBox="0 0 520 410" width="100%" direction="ltr">
-<defs>
-<linearGradient id="steel" x2=".9" y2=".4"><stop stop-color="#6ef6ff"/><stop offset=".06" stop-color="#284056"/><stop offset=".28" stop-color="#0a0e1b"/><stop offset=".75" stop-color="#465270"/><stop offset=".93" stop-color="#12132a"/><stop offset="1" stop-color="#9982ff"/></linearGradient>
-<radialGradient id="cup" cx=".32" cy=".18" r=".85"><stop stop-color="#515d78"/><stop offset=".54" stop-color="#1b2035"/><stop offset=".95" stop-color="#090c17"/><stop offset="1" stop-color="#696791"/></radialGradient>
-<g id="ear"><rect x="-39" y="-80" width="81" height="160" rx="39" fill="url(#steel)"/><rect x="-12" y="-85" width="78" height="170" rx="38" fill="url(#cup)"/><ellipse cx="48" rx="49" ry="81" fill="url(#steel)"/><ellipse cx="54" rx="44" ry="76" fill="url(#cup)"/><ellipse cx="55" rx="35" ry="63" fill="none" stroke="#70faff" stroke-width="2"/><path d="M60 -25L42 4H54L49 25L68 -5H56Z" fill="#83ffff"/></g>
-</defs>
-<circle cx="260" cy="208" r="188" fill="none" stroke="#90eaff" opacity=".24" stroke-dasharray="2 7" stroke-width="5"/>
-<g transform="rotate(-17 260 210)">
-<path d="M125 269C42 -21 478 -21 395 269" fill="none" stroke="url(#steel)" stroke-width="44"/>
-<path d="M106 217C86 -20 434 -20 414 217" fill="none" stroke="#aafaff" stroke-width="2"/>
-<use href="#ear" transform="translate(168 268) rotate(-19) scale(-.86 .92)"/>
-<use href="#ear" transform="translate(331 281) rotate(17)"/>
-</g></svg></div></section>
-<section class="deals-section" id="deals">
-      <div class="section-heading">
-        <div>
-          <div class="section-kicker">הבחירות שלנו</div>
-          <h2>הדילים <span>האחרונים</span></h2>
-          
-        </div>
-        
-      </div>
-
-      <div class="toolbar">
-        <label class="search-box">
-          <span>⌕</span>
-          <input id="searchInput" type="search" aria-label="חיפוש מוצר" placeholder="מה בא לך למצוא?" autocomplete="off">
-        </label>
-        <div class="filters" id="filters">
-          <button class="filter active" data-category="all">הכול</button>
-          <button class="filter" data-category="גאדג'טים">גאדג'טים</button>
-          <button class="filter" data-category="סלולר">סלולר</button>
-          <button class="filter" data-category="מחשבים">מחשבים</button>
-          <button class="filter" data-category="לבית">לבית</button>
+    <div class="tools">
+      <button class="round" id="saved" aria-label="דילים שמורים" title="דילים שמורים"><svg class="icon " aria-hidden="true"><use href="#save"/></svg><span hidden id="savedCount"></span></button>
+      <button class="round" id="audio" aria-pressed="false" aria-label="אפקטים קוליים" title="הפעלת צלילים"><svg class="icon " aria-hidden="true"><use href="#muted"/></svg><svg class="icon " aria-hidden="true"><use href="#sound"/></svg></button>
+      <a class="btn channel" aria-label="הצטרפות לטלגרם" href="https://t.me/techdealsil2026" target="_blank" rel="noopener"><svg class="icon " aria-hidden="true"><use href="#plane"/></svg><span>הצטרפות <span>לטלגרם</span></span></a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="slogan">
+    <div class="wrap intro">
+      <div class="copy">
+        <div class="eyebrow"><i></i>דילים טכנולוגיים מאליאקספרס</div>
+        <h1 id="slogan">יותר טק.<br><span>פחות כסף.</span></h1>
+        <p>אוזניות, שעונים חכמים וציוד גיימינג. <br>מדריכי קנייה קצרים ודילים ישירות לטלגרם.</p>
+        <div class="actions">
+          <a class="btn primary" href="#deals">לכל הדילים <svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="btn secondary" href="#guides"><svg class="icon " aria-hidden="true"><use href="#book"/></svg>מדריכי קנייה</a>
         </div>
       </div>
-
-      <div id="productsGrid" class="products-grid" aria-live="polite">
-        <div class="empty-state">
-          <div class="empty-icon">✦</div>
-          <h3>הדילים הראשונים בדרך</h3>
-          <p>אנחנו מכינים את המערכת. בקרוב יופיעו כאן מוצרים, תמונות וקישורים.</p>
-          <a href="https://t.me/techdealsil2026" target="_blank" rel="noopener">בינתיים, הצטרפו לערוץ הטלגרם ←</a>
+      <div class="showcase" dir="ltr" role="group" aria-label="תצוגת גאדג׳טים">
+        <div class="galaxy"></div>
+        <div class="particles" aria-hidden="true"></div>
+        <div id="stage" data-id="0">
+          <img src="/assets/model0.webp" fetchpriority="high" alt="אוזניות קשת" id="poster" width="1024" height="1024">
+          <canvas id="device" hidden></canvas>
         </div>
+        <div class="carousel">
+          <button class="round" id="prevModel" aria-label="לדגם הקודם"><svg class="icon " aria-hidden="true"><use href="#prev"/></svg></button>
+          <div class="steps" aria-live="polite"><b id="counter">01</b><span id="track"></span><span>03</span><span class="sr" id="subject">אוזניות קשת</span></div>
+          <button class="round" id="nextModel" aria-label="לדגם הבא"><svg class="icon " aria-hidden="true"><use href="#next"/></svg></button>
+          <button id="motion" class="round" aria-label="עצירת תנועה" title="עצירת תנועה"><svg class="icon " aria-hidden="true"><use href="#pause"/></svg><svg class="icon " aria-hidden="true"><use href="#play"/></svg></button>
+        </div>
+        <button class="drag-tip" id="dragTip" hidden dir="rtl" title="סיבוב הדגם" aria-label="סיבוב הדגם"><svg class="icon " aria-hidden="true"><use href="#spin"/></svg><span>גררו לסיבוב</span></button>
       </div>
-      <p class="results-note" id="resultsNote"></p>
+    </div>
+  </section>
+  <div class="wrap content no-catalog">
+    <section id="deals" class="deals-section" aria-labelledby="dealsTitle">
+      <div class="heading">
+        <h2 id="dealsTitle"><svg class="icon " aria-hidden="true"><use href="#star"/></svg>הדילים האחרונים</h2>
+        <p class="results-note" id="resultsNote" aria-live="polite"></p>
+      </div>
+      <div class="toolbar" hidden>
+        <label class="search-box"><svg class="icon " aria-hidden="true"><use href="#search"/></svg><input id="searchInput" type="search" aria-label="חיפוש מוצר" placeholder="איזה מוצר מחפשים?" autocomplete="off"></label>
+        <div id="filters"></div>
+      </div>
+      <div id="productsGrid" class="products-grid" aria-live="polite"></div>
+      <noscript>הפעילו JavaScript כדי לחפש דילים. <a href="https://t.me/techdealsil2026">לערוץ הטלגרם</a></noscript>
     </section>
-
-    <section class="telegram-banner" id="about">
-      <div class="telegram-symbol">➤</div>
-      <div><div class="section-kicker">לא מפספסים דיל</div><h2>הדילים מגיעים גם אליכם.</h2><p>הצטרפו לערוץ Telegram לקבלת עדכונים כשעולים מוצרים חדשים.</p></div>
-      <a class="primary-button" href="https://t.me/techdealsil2026" target="_blank" rel="noopener">הצטרפות לערוץ <span>←</span></a>
+    <section id="guides" aria-labelledby="guidesTitle">
+      <div class="heading">
+        <h2 id="guidesTitle"><svg class="icon " aria-hidden="true"><use href="#star"/></svg>מדריכי קנייה</h2>
+        <span>מה לבדוק לפני שמזמינים?</span>
+      </div>
+      <div class="guides">
+        <button class="guide" data-guide="0" aria-haspopup="dialog">
+          <img alt="" src="/assets/model0.webp" width="1024" height="1024">
+          <span lang="en" dir="ltr">AUDIO</span>
+          <strong>אוזניות</strong><span class="open"><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></span>
+        </button>
+        <button class="guide" data-guide="1" aria-haspopup="dialog">
+          <img alt="" src="/assets/model1.webp" width="1024" height="1024">
+          <span lang="en" dir="ltr">WEARABLES</span>
+          <strong>שעונים חכמים</strong><span class="open"><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></span>
+        </button>
+        <button class="guide" data-guide="2" aria-haspopup="dialog">
+          <img alt="" src="/assets/model2.webp" width="1024" height="1024">
+          <span lang="en" dir="ltr">GAMING</span>
+          <strong>בקרי משחק</strong><span class="open"><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></span>
+        </button>
+      </div>
     </section>
-  </main>
-
-  <footer>
-    <a class="brand footer-brand" href="#"><span class="brand-mark">TD</span><span>TECH DEALS <b>IL</b></span></a>
-    <p>© <span id="year"></span> Tech Deals IL. כל הזכויות שמורות.</p>
-    <p class="disclosure">ייתכן שחלק מהקישורים באתר יהיו קישורי שותפים. רכישה דרכם עשויה לזכות את הערוץ בעמלה, ללא תוספת מחיר מצדכם.</p>
-  </footer>
-  <script src="/app.js" defer></script>
+    <section id="about">
+      <div class="paper"><svg class="icon " aria-hidden="true"><use href="#plane"/></svg></div>
+      <div><h2>הדילים מגיעים גם לטלגרם</h2>
+      <p>ב־Tech Deals IL אנחנו מרכזים דילים על גאדג׳טים מאליאקספרס.<br>הצטרפו לערוץ כדי לקבל הודעה כשעולה דיל חדש.</p></div>
+      <a class="btn primary" href="https://t.me/techdealsil2026" target="_blank" rel="noopener">הצטרפות לערוץ <svg class="icon " aria-hidden="true"><use href="#plane"/></svg></a>
+    </section>
+  </div>
+</main>
+<footer class="wrap">
+  <a class="brand" href="#top" dir="ltr" aria-label="Tech Deals IL לדף הבית"><img alt="" src="/assets/bolt.svg" width="34" height="38">Tech<span>Deals</span><b>IL</b></a>
+  <p>חלק מהקישורים הם קישורי שותפים. רכישה דרכם עשויה לזכות אותנו בעמלה ללא תוספת תשלום מצדכם. המחיר, המשלוח והמלאי נקבעים באתר המוכר.</p>
+  <span dir="ltr">© <span id="year"></span> Tech Deals IL</span>
+</footer>
+<dialog id="panel" aria-labelledby="panelTitle">
+  <div class="dialog-head"><h2 id="panelTitle"></h2><button class="round" id="close" aria-label="סגירה" autofocus><svg class="icon " aria-hidden="true"><use href="#x"/></svg></button></div>
+  <div id="panelBody"></div>
+</dialog>
 </body>
 </html>
