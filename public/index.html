@@ -10,7 +10,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
-</head>
+<style>
+:root{--bg:#060810;--cyan:#73faff;--muted:#b3bdd0}
+.ambient{display:none}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:0;isolation:isolate;position:relative;overflow:hidden;border:1px solid #303451;border-radius:32px;background:radial-gradient(ellipse at 19% 75%,#362581,transparent 35%),radial-gradient(circle at 25% 24%,#145670,transparent 32%),#0c1020;padding:2% 4%;min-height:0;margin:18px auto 0}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(90deg,black,transparent 70%);z-index:-1}
+.hero h1{font-size:clamp(32px,4.9vw,72px);line-height:1.09;letter-spacing:-.045em;margin:20px 0}
+.hero h1 span,.section-heading h2 span{background:linear-gradient(110deg,#ae9aff,#69faff);background-clip:text;color:transparent}
+.visual{filter:drop-shadow(0 18px 16px #02041299)}
+.primary-button,.filter.active,.product-link{background:#75f5fa;color:#051224;box-shadow:none}
+.telegram-button,.brand-mark{background:#8367ff;color:white}
+.deals-section{padding-top:44px;margin-top:0}
+.product-card,.empty-state,.telegram-banner{background:linear-gradient(125deg,#11182b,#101020);border:1px solid #303451}
+@media(max-width:900px){.hero{grid-template-columns:1fr;text-align:center;padding:24px 12px}.visual{width:min(72%,310px);margin:auto;grid-row:1}.hero-copy{margin:auto}.hero-actions{justify-content:center;flex-wrap:wrap}.hero h1{font-size:clamp(30px,9vw,52px)}.hero-copy>p{margin:12px auto}.hero-actions a{padding:12px}}
+</style></head>
 <body>
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
@@ -32,45 +45,42 @@
     <section class="hero">
       <div class="hero-copy">
         <div class="eyebrow"><span class="pulse"></span> הבית של הדילים הטכנולוגיים</div>
-        <h1>טכנולוגיה טובה.<br><span>מחירים חכמים.</span></h1>
-        <p>גאדג'טים, אביזרים ומוצרים ששווה להכיר — במקום אחד, בלי לחפש שעות.</p>
+        <h1>גאדג׳טים שווים.<br><span>פחות חיפושים.</span></h1>
+        <p>דילים על אודיו, סלולר ואביזרים לבית החכם מאליאקספרס, עם עדכונים ישירות לטלגרם.</p>
         <div class="hero-actions">
           <a class="primary-button" href="#deals">לצפייה בדילים <span>←</span></a>
           <a class="secondary-button" href="https://t.me/techdealsil2026" target="_blank" rel="noopener">עקבו בטלגרם</a>
         </div>
-        <div class="trust-line"><span>✦</span> דילים נבחרים ועדכונים במקום אחד</div>
+        
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-        <div class="hero-chip chip-top">TECH <b>✦</b></div>
-        <div class="device-card">
-          <div class="device-glow"></div>
-          <div class="device-screen"><span class="screen-dot"></span><span class="screen-line"></span><span class="screen-line short"></span><div class="screen-wave"></div></div>
-          <div class="device-base"></div>
-        </div>
-        <div class="floating-tag tag-left">SMART<br><b>FINDS</b></div>
-        <div class="floating-tag tag-right">DEALS<br><b>DAILY</b></div>
-      </div>
-    </section>
-
-    <section class="ticker" aria-label="קטגוריות">
-      <span>GADGETS</span><i>✦</i><span>SMART HOME</span><i>✦</i><span>ACCESSORIES</span><i>✦</i><span>TECH FINDS</span><i>✦</i><span>GADGETS</span>
-    </section>
-
-    <section class="deals-section" id="deals">
+      <div class="visual" aria-hidden="true">
+<svg viewBox="0 0 520 410" width="100%" direction="ltr">
+<defs>
+<linearGradient id="steel" x2=".9" y2=".4"><stop stop-color="#6ef6ff"/><stop offset=".06" stop-color="#284056"/><stop offset=".28" stop-color="#0a0e1b"/><stop offset=".75" stop-color="#465270"/><stop offset=".93" stop-color="#12132a"/><stop offset="1" stop-color="#9982ff"/></linearGradient>
+<radialGradient id="cup" cx=".32" cy=".18" r=".85"><stop stop-color="#515d78"/><stop offset=".54" stop-color="#1b2035"/><stop offset=".95" stop-color="#090c17"/><stop offset="1" stop-color="#696791"/></radialGradient>
+<g id="ear"><rect x="-39" y="-80" width="81" height="160" rx="39" fill="url(#steel)"/><rect x="-12" y="-85" width="78" height="170" rx="38" fill="url(#cup)"/><ellipse cx="48" rx="49" ry="81" fill="url(#steel)"/><ellipse cx="54" rx="44" ry="76" fill="url(#cup)"/><ellipse cx="55" rx="35" ry="63" fill="none" stroke="#70faff" stroke-width="2"/><path d="M60 -25L42 4H54L49 25L68 -5H56Z" fill="#83ffff"/></g>
+</defs>
+<circle cx="260" cy="208" r="188" fill="none" stroke="#90eaff" opacity=".24" stroke-dasharray="2 7" stroke-width="5"/>
+<g transform="rotate(-17 260 210)">
+<path d="M125 269C42 -21 478 -21 395 269" fill="none" stroke="url(#steel)" stroke-width="44"/>
+<path d="M106 217C86 -20 434 -20 414 217" fill="none" stroke="#aafaff" stroke-width="2"/>
+<use href="#ear" transform="translate(168 268) rotate(-19) scale(-.86 .92)"/>
+<use href="#ear" transform="translate(331 281) rotate(17)"/>
+</g></svg></div></section>
+<section class="deals-section" id="deals">
       <div class="section-heading">
         <div>
           <div class="section-kicker">הבחירות שלנו</div>
           <h2>הדילים <span>האחרונים</span></h2>
-          <p>מוצרים מעניינים במקום אחד. דילים חדשים יופיעו כאן כשהמערכת תחובר.</p>
+          
         </div>
-        <div class="live-indicator"><span></span> מתעדכן אוטומטית בהמשך</div>
+        
       </div>
 
       <div class="toolbar">
         <label class="search-box">
           <span>⌕</span>
-          <input id="searchInput" type="search" placeholder="חיפוש מוצר..." autocomplete="off">
+          <input id="searchInput" type="search" aria-label="חיפוש מוצר" placeholder="מה בא לך למצוא?" autocomplete="off">
         </label>
         <div class="filters" id="filters">
           <button class="filter active" data-category="all">הכול</button>
