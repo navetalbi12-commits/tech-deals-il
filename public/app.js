@@ -168,7 +168,7 @@ function render() {
   if (loadState === "loading") return message("טוענים את הדילים", "רק רגע...");
   if (loadState === "error") return message("לא הצלחנו לטעון את המוצרים", "בדקו את החיבור לאינטרנט ונסו שוב. מדריכי הקנייה עדיין זמינים.", true);
   if (!products.length) return message("אין כרגע דילים פעילים", "כשהדיל הבא יעלה, תוכלו למצוא אותו כאן או לקבל עדכון בטלגרם.", true);
-  const words = normalized(searchInput.value).split(" ");
+  const words = normalized(searchInput.value).split(" ").filter(Boolean);
   const shown = products.filter(p => {
     const categoryMatches = activeCategory === "all" || p.category === activeCategory;
     return categoryMatches && words.every(word => p.searchText.includes(word));
